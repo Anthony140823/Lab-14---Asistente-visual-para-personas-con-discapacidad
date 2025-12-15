@@ -1,0 +1,41 @@
+graph TB
+    subgraph "DISPOSITIVO MÓVIL"
+        A[Cámara] -->|Frames 30 FPS| B[Captura Handler]
+        B -->|Frames 5 FPS| C[YOLOv8n Detector]
+        C -->|Detecciones| D[Filtro Relevancia]
+        D -->|Top 5 Objetos| E{Modo?}
+    end
+    
+    subgraph "PROCESAMIENTO LOCAL"
+        E -->|Local| F[Ollama Local<br/>Llama3:1B]
+        F -->|Descripción| I[Text-to-Speech]
+    end
+    
+    subgraph "PROCESAMIENTO REMOTO"
+        E -->|Servidor| G[API REST<br/>Raspberry Pi/PC]
+        G -->|Descripción| H[Response]
+        H -->|Descripción| I
+    end
+    
+    subgraph "SALIDA"
+        I -->|Audio| J[Altavoz]
+        D -->|Proximidad| K{Distancia?}
+        K -->|< 1.5m| L[Alerta Sonora]
+        K -->|< 1.5m| M[Vibración]
+        L --> J
+    end
+    
+    subgraph "FEEDBACK LOOP"
+        N[Batería Monitor] -->|Nivel| B
+        B -->|Adapta FPS| B
+        O[Usuario] -->|Toque Pantalla| P[Comandos de Voz]
+        P -->|Control| B
+    end
+    
+    style A fill:#90EE90
+    style J fill:#FFB6C1
+    style G fill:#87CEEB
+    style F fill:#DDA0DD
+    style C fill:#FFD700
+    style L fill:#FF6347
+    style M fill:#FF6347
